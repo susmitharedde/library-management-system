@@ -1,0 +1,93 @@
+library = {
+    "Python": 5,
+    "Java": 3,
+    "C": 4,
+    "Data Structures": 2,
+    "DBMS": 3
+}
+
+issued_books = {}
+
+
+def display_books():
+    print("\nAvailable Books")
+    print("-" * 30)
+    for book, qty in library.items():
+        print(f"{book} : {qty} copies")
+
+
+def issue_book():
+    name = input("Enter Student Name: ")
+    book = input("Enter Book Name: ")
+
+    if book in library:
+        if library[book] > 0:
+            library[book] -= 1
+            issued_books[name] = book
+            print("Book Issued Successfully.")
+        else:
+            print("Book is not available.")
+    else:
+        print("Book not found.")
+
+
+def return_book():
+    name = input("Enter Student Name: ")
+
+    if name in issued_books:
+        book = issued_books[name]
+        library[book] += 1
+        del issued_books[name]
+        print("Book Returned Successfully.")
+    else:
+        print("No record found.")
+
+
+def add_book():
+    book = input("Enter Book Name: ")
+    qty = int(input("Enter Number of Copies: "))
+
+    if book in library:
+        library[book] += qty
+    else:
+        library[book] = qty
+
+    print("Book Added Successfully.")
+
+
+def remove_book():
+    book = input("Enter Book Name to Remove: ")
+
+    if book in library:
+        del library[book]
+        print("Book Removed Successfully.")
+    else:
+        print("Book not found.")
+
+
+while True:
+    print("\n===== LIBRARY MANAGEMENT SYSTEM =====")
+    print("1. Display Books")
+    print("2. Issue Book")
+    print("3. Return Book")
+    print("4. Add Book")
+    print("5. Remove Book")
+    print("6. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        display_books()
+    elif choice == "2":
+        issue_book()
+    elif choice == "3":
+        return_book()
+    elif choice == "4":
+        add_book()
+    elif choice == "5":
+        remove_book()
+    elif choice == "6":
+        print("Thank You!")
+        break
+    else:
+        print("Invalid Choice")
